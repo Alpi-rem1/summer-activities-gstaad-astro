@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ActivityCard from '../components/ActivityCard.astro';
+import { popularActivities } from '../data/activities';
+import { site } from '../data/site';
+
+const pathname = '/';
+const title = 'Gstaad Summer Activities | Outdoor Experiences in Rougemont & Saanenland';
+const description =
+  'Twelve private summer experiences in Gstaad, Rougemont and the Saanenland — guided hikes, mountain biking, kayaking, via ferrata, jeep tours, cheese making and more. Led by certified local guides.';
+
+const popular = popularActivities();
+
+const heroImage =
+  'https://raw.githubusercontent.com/Alpi-rem1/gstaad-activity-photos/main/187_print-7791.jpg';
+
+const reviews = [
+  {
+    quote:
+      'A wonderful experience, with a very welcoming and professional team. Many thanks to the whole team.',
+    author: 'Alexandre',
+  },
+  {
+    quote:
+      'Clear and speedy communication for planning and meet up, in the most professional and organised manner.',
+    author: 'Brad',
+  },
+  {
+    quote:
+      "Really high-level customer service no matter the activity. Winter or summer, it's the same. Just book a place and see a big smile on your face.",
+    author: 'Anargyros',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} pathname={pathname} ogImage={heroImage}>
+  <!-- HERO -->
+  <section class="relative h-[78vh] min-h-[560px] overflow-hidden bg-forest">
+    <img
+      src={heroImage}
+      alt="Panoramic view over Gstaad, Rougemont and the Saanenland in summer"
+      class="absolute inset-0 w-full h-full object-cover image-grade"
+      fetchpriority="high"
+    />
+    <div
+      class="absolute inset-0"
+      style="background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.15) 40%, rgba(0,0,0,0.62) 100%);"
+      aria-hidden="true"
+    ></div>
+    <div class="relative h-full flex flex-col justify-end px-6 md:px-11 pb-16 md:pb-24">
+      <p class="text-ivory/85 text-[11px] tracking-[0.32em] uppercase mb-5">
+        Summer in the Saanenland
+      </p>
+      <h1 class="font-serif text-ivory text-5xl md:text-7xl leading-[1.05] max-w-4xl">
+        Exceptional adventures
+        <em class="italic text-brass-light">in the Swiss Alps</em>.
+      </h1>
+      <p class="text-ivory/85 text-lg md:text-xl font-serif italic mt-6 max-w-2xl">
+        Discover the finest outdoor experiences in Gstaad and Rougemont with professional, passionate guides.
+      </p>
+      <div class="mt-10">
+        <a href="/activities" class="btn-outline-light">Discover experiences</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDITORIAL -->
+  <section class="px-6 md:px-11 py-24 md:py-32">
+    <div class="max-w-3xl mx-auto text-center">
+      <p class="eyebrow mb-6">A word from the guide</p>
+      <p class="font-serif italic text-2xl md:text-[28px] text-forest-mid leading-snug mb-8">
+        « Activities, adventure and relaxation. »
+      </p>
+      <div class="hairline mb-10"></div>
+      <p class="text-lg leading-relaxed text-forest/82 mb-6">
+        We specialise in finding the perfect activity for every client.
+      </p>
+      <p class="text-base leading-relaxed text-forest/78 mb-6">
+        Discover Gstaad's stunning summer landscapes with a wide variety of outdoor activities where your clients can explore untouched mountains and breathtaking scenery, offering moments of calm and indulgence.
+      </p>
+      <p class="text-base leading-relaxed text-forest/78">
+        Every client is unique, and our private guides create unique itineraries that combine adventure, gastronomy, and leisure, ensuring unforgettable summer memories.
+      </p>
+    </div>
+  </section>
+
+  <!-- POPULAR EXPERIENCES -->
+  <section class="px-6 md:px-11 py-20 bg-ivory-warm/40">
+    <div class="max-w-screen-xl mx-auto">
+      <div class="flex items-baseline justify-between mb-14">
+        <div>
+          <p class="eyebrow mb-3">A selection of four</p>
+          <h2 class="font-serif text-4xl md:text-5xl">Summer activities in Gstaad</h2>
+        </div>
+        <a
+          href="/activities"
+          class="hidden md:inline text-[12px] tracking-[0.24em] uppercase text-forest-mid border-b border-brass pb-0.5 hover:text-brass transition-colors"
+        >
+          See all twelve →
+        </a>
+      </div>
+      <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+        {popular.map((a) => <ActivityCard activity={a} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="px-6 md:px-11 py-24 bg-ivory-warm">
+    <div class="max-w-screen-xl mx-auto">
+      <h2 class="font-serif text-4xl md:text-[44px] text-center mb-14">What our clients say</h2>
+      <div class="grid md:grid-cols-3 gap-6 mb-14">
+        {reviews.map((r) => (
+          <a
+            href={site.social.googleReviews}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block bg-ivory border border-brass/30 p-10 hover:border-brass transition-colors"
+          >
+            <p class="font-serif italic text-[18px] leading-relaxed text-forest mb-6">
+              « {r.quote} »
+            </p>
+            <p class="text-[11px] tracking-[0.3em] uppercase text-brass">
+              — {r.author}
+            </p>
+          </a>
+        ))}
+      </div>
+      <div class="flex flex-col md:flex-row justify-center gap-5">
+        <a
+          href={site.social.googleReviews}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-outline text-center"
+        >
+          Read our reviews
+        </a>
+        <a
+          href={site.social.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-outline text-center"
+        >
+          Follow on Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAN YOUR STAY CTA -->
+  <section class="px-6 md:px-11 py-24 md:py-32 text-center">
+    <h2 class="font-serif text-4xl md:text-5xl mb-8">Plan your stay.</h2>
+    <div class="hairline mb-10"></div>
+    <p class="eyebrow mb-3">By telephone, in writing, or in person.</p>
+    <p class="font-serif text-[22px] mt-6 mb-10">
+      <a href={'tel:' + site.contact.telephone} class="hover:text-brass transition-colors">
+        {site.contact.telephoneDisplay}
+      </a>
+    </p>
+    <a href="/contact" class="btn-outline">Enquire</a>
+  </section>
+</BaseLayout>

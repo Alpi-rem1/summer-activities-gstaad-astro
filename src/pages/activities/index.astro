@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ActivityCard from '../../components/ActivityCard.astro';
+import { activities } from '../../data/activities';
+import { site } from '../../data/site';
+
+const pathname = '/activities';
+const title = 'Summer Activities in Gstaad & Rougemont | Full Experience List';
+const description =
+  'Browse the twelve summer experiences offered in Gstaad, Rougemont and the Saanenland — hiking, mountain biking, road cycling, via ferrata, kayaking, raft building, quad tours, jeep tours, cheese making, archery and axe throwing, treasure hunts.';
+
+// ItemList structured data helps Google and LLMs understand this is a catalogue page.
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Summer Activities in Gstaad',
+  itemListElement: activities.map((a, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: new URL('/activities/' + a.slug, site.url).toString(),
+    name: a.title,
+  })),
+};
+---
+
+<BaseLayout title={title} description={description} pathname={pathname} structuredData={itemList}>
+  <section class="px-6 md:px-11 pt-28 pb-16">
+    <div class="max-w-screen-xl mx-auto">
+      <p class="eyebrow mb-6">Rougemont · Saanenland</p>
+      <h1 class="font-serif text-5xl md:text-7xl mb-6">Experiences</h1>
+      <p class="font-serif italic text-xl md:text-2xl text-forest/78 max-w-3xl mb-10">
+        A collection of twelve experiences, across the summer Saanenland.
+      </p>
+      <p class="text-base leading-relaxed text-forest/78 max-w-3xl">
+        Summer activities in Gstaad and Rougemont span hiking, cycling, water sports, alpine jeep tours, family adventures and cultural visits. Every experience is private, guided by certified locals, and adapted to your group.
+      </p>
+    </div>
+  </section>
+
+  <section class="px-6 md:px-11 pb-24">
+    <div class="max-w-screen-xl mx-auto grid gap-12 md:grid-cols-2 lg:grid-cols-3">
+      {activities.map((a) => <ActivityCard activity={a} />)}
+    </div>
+  </section>
+
+  <section class="px-6 md:px-11 py-24 text-center border-t border-forest/10">
+    <h2 class="font-serif text-4xl md:text-5xl mb-8">Plan your stay.</h2>
+    <div class="hairline mb-10"></div>
+    <p class="eyebrow mb-6">By telephone, in writing, or in person.</p>
+    <p class="font-serif text-[22px] mb-10">
+      <a href={'tel:' + site.contact.telephone} class="hover:text-brass transition-colors">
+        {site.contact.telephoneDisplay}
+      </a>
+    </p>
+    <a href="/contact" class="btn-outline">Enquire</a>
+  </section>
+</BaseLayout>

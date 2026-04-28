@@ -1,0 +1,83 @@
+---
+import { site } from '../data/site';
+import { popularActivities } from '../data/activities';
+const popular = popularActivities();
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-forest text-ivory/80 mt-24">
+  <div class="mx-auto max-w-screen-2xl px-6 md:px-11 py-20">
+    <div class="grid md:grid-cols-3 gap-16">
+      <!-- Column 1: identity -->
+      <div>
+        <div
+          class="inline-flex h-12 w-12 items-center justify-center border border-brass text-brass font-serif italic text-xl tracking-tighter mb-6"
+          aria-hidden="true"
+        >
+          {site.monogram}
+        </div>
+        <p class="font-serif text-[14px] tracking-[0.22em] uppercase text-brass mb-3">
+          {site.shortName}
+        </p>
+        <p class="text-[14px] leading-relaxed text-ivory/70 max-w-sm">
+          {site.tagline}
+        </p>
+      </div>
+
+      <!-- Column 2: popular experiences -->
+      <div>
+        <p class="text-[11px] tracking-[0.3em] uppercase text-brass mb-6">Popular experiences</p>
+        <ul class="space-y-3 text-[14px]">
+          {popular.map((a) => (
+            <li>
+              <a href={'/activities/' + a.slug} class="hover:text-brass transition-colors">
+                {a.title}
+              </a>
+            </li>
+          ))}
+          <li class="pt-3">
+            <a href="/activities" class="text-[12px] uppercase tracking-[0.24em] hover:text-brass transition-colors">
+              See all twelve →
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Column 3: contact -->
+      <div>
+        <p class="text-[11px] tracking-[0.3em] uppercase text-brass mb-6">Contact</p>
+        <address class="not-italic text-[14px] leading-relaxed space-y-3">
+          <p>
+            {site.contact.streetAddress}<br />
+            {site.contact.postalCode} {site.contact.city}, {site.contact.country}
+          </p>
+          <p>
+            <a href={'mailto:' + site.contact.email} class="hover:text-brass transition-colors">
+              {site.contact.email}
+            </a>
+          </p>
+          <p>
+            <a href={'tel:' + site.contact.telephone} class="hover:text-brass transition-colors">
+              {site.contact.telephoneDisplay}
+            </a>
+          </p>
+          <p class="text-ivory/60 text-[12px]">
+            {site.contact.openingHoursDisplay}
+          </p>
+        </address>
+        <div class="flex gap-5 mt-5 text-[12px] tracking-[0.22em] uppercase">
+          <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" class="hover:text-brass transition-colors">
+            Instagram
+          </a>
+          <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" class="hover:text-brass transition-colors">
+            Facebook
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16 pt-8 border-t border-ivory/10 text-center text-[12px] tracking-[0.14em] text-ivory/50">
+      © {year} {site.legalName} — Rougemont · Saanenland · Gstaad
+    </div>
+  </div>
+</footer>

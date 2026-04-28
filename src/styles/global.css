@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    color: #1F2A24;
+    background: #F5F1E8;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display Variable', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: #1F2A24;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: #B08D57;
+    color: #F5F1E8;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-[11px] uppercase tracking-[0.24em] text-forest/60;
+  }
+
+  .hairline {
+    @apply block h-px w-8 bg-brass mx-auto;
+  }
+
+  .btn-outline {
+    @apply inline-block border border-forest px-11 py-4 text-[12px] uppercase tracking-[0.28em] transition-colors hover:bg-forest hover:text-ivory;
+  }
+
+  .btn-outline-light {
+    @apply inline-block border border-ivory px-11 py-4 text-[12px] uppercase tracking-[0.28em] text-ivory transition-colors hover:bg-ivory hover:text-forest;
+  }
+}
+
+@layer utilities {
+  .image-grade {
+    filter: saturate(0.85) contrast(1.05);
+  }
+}

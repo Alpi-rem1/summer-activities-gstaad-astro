@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+const pathname = '/who-we-are';
+const title = 'About Swiss Ski School Rougemont | The Team Behind Summer Activities Gstaad';
+const description =
+  'Locals of the Saanenland, certified mountain guides and seasoned instructors. Outdoor Gstaad designs private summer experiences in Gstaad, Rougemont and the Bernese Oberland.';
+
+const aboutOrg = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'About ' + site.legalName,
+  url: new URL(pathname, site.url).toString(),
+  mainEntity: {
+    '@type': 'Organization',
+    name: site.legalName,
+    url: site.url,
+    foundingLocation: 'Rougemont, Switzerland',
+    description:
+      'Local company specialising in private summer outdoor experiences in the Gstaad–Saanenland region.',
+  },
+};
+---
+
+<BaseLayout title={title} description={description} pathname={pathname} structuredData={aboutOrg}>
+  <section class="px-6 md:px-11 pt-28 pb-16">
+    <div class="max-w-3xl mx-auto">
+      <p class="eyebrow mb-6">The House</p>
+      <h1 class="font-serif text-5xl md:text-7xl mb-12">
+        Who we <em class="italic text-brass">are</em>.
+      </h1>
+    </div>
+  </section>
+
+  <article class="px-6 md:px-11 pb-20">
+    <div class="max-w-3xl mx-auto">
+      <!-- Our Story -->
+      <p class="eyebrow mb-4">Our Story</p>
+      <div class="hairline mb-10 ml-0"></div>
+      <div class="space-y-6 text-[17px] leading-[1.85] text-forest/82">
+        <p>
+          Outdoor Gstaad is a local company specialising in holidays and outdoor activities in the Gstaad–Saanenland region. As locals, we know the mountains inside out and offer a wide range of experiences to help you discover the very best of the area.
+        </p>
+        <p>
+          We specialise in adventure, exploration, and relaxation, finding the perfect activity for every client. Whether you are looking for adrenaline, peaceful nature moments, or a mix of both, we create experiences tailored to your wishes.
+        </p>
+        <p>
+          Discover Gstaad's stunning summer landscapes through a wide variety of outdoor activities. Explore untouched mountains, breathtaking scenery, and hidden gems, while enjoying moments of calm, beauty, and pure alpine indulgence.
+        </p>
+        <p>
+          Every client is unique. Our private guides design personalised itineraries that combine adventure, gastronomy, and relaxation, ensuring truly unforgettable summer memories in the Swiss Alps.
+        </p>
+      </div>
+
+      <!-- Our Philosophy -->
+      <div class="mt-20">
+        <p class="eyebrow mb-4">Our Philosophy</p>
+        <div class="hairline mb-10 ml-0"></div>
+        <p class="text-[17px] leading-[1.85] text-forest/82">
+          At Outdoor Gstaad, we believe that outdoor activities are much more than just a pastime. They offer an opportunity to reconnect with nature, push your limits, and create lasting memories.
+        </p>
+      </div>
+    </div>
+  </article>
+
+  <!-- Three pillars -->
+  <section class="px-6 md:px-11 py-20 bg-ivory-warm/50">
+    <div class="max-w-screen-xl mx-auto grid md:grid-cols-3 gap-12">
+      <div>
+        <p class="eyebrow mb-4">Respect</p>
+        <div class="hairline ml-0 mb-6"></div>
+        <p class="text-[15px] leading-relaxed text-forest/82">
+          Respect for nature, for our guests, and for the mountain traditions that have shaped this valley.
+        </p>
+      </div>
+      <div>
+        <p class="eyebrow mb-4">Safety</p>
+        <div class="hairline ml-0 mb-6"></div>
+        <p class="text-[15px] leading-relaxed text-forest/82">
+          Certified guides, tested equipment, and careful attention to conditions make safety our first standard.
+        </p>
+      </div>
+      <div>
+        <p class="eyebrow mb-4">Experience</p>
+        <div class="hairline ml-0 mb-6"></div>
+        <p class="text-[15px] leading-relaxed text-forest/82">
+          A generation of expertise in the Saanenland, passed from guide to guide, ride to ride, season to season.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="px-6 md:px-11 py-24 text-center">
+    <h2 class="font-serif text-4xl md:text-5xl mb-8">Plan your stay.</h2>
+    <div class="hairline mb-10"></div>
+    <a href="/contact" class="btn-outline">Enquire</a>
+  </section>
+</BaseLayout>
